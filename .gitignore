@@ -1,0 +1,37 @@
+# Python prototype
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Android and Gradle
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+captures/
+.idea/
+*.iml
+
+# Never commit: a household's real data, backups and signing keys
+# /data/ is now the :data Kotlin module. The old prototype's runtime data stays ignored,
+# and so do database or photo files that land in the module folder by mistake.
+/prototype/data/
+/data/*.db
+/data/*.sqlite*
+/data/photos/
+*.db-wal
+*.db-shm
+homie-backup-*.zip
+*.jks
+*.keystore
+keystore.properties
+/recordings/
+*.wav
+*.m4a
+*.ogg
+
+# Kotlin compiler state
+.kotlin/

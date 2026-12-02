@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#1d6b57">
+  <meta name="description" content="Where did I put it? A household memory that runs at home.">
+  <title>Homie</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <h1 class="brand"><img src="/icon.svg" alt="" width="28" height="28"> Homie</h1>
+      <form id="search-form" class="search" role="search">
+        <label for="q" class="visually-hidden">Search your home</label>
+        <input id="q" name="q" type="search" placeholder="Where is my…" autocomplete="off"
+               autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      </form>
+      <nav class="tabs" aria-label="Show">
+        <button type="button" class="tab" data-view="recent" aria-pressed="true">Recent</button>
+        <button type="button" class="tab" data-view="places" aria-pressed="false">Places and boxes</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <p id="summary" class="summary" aria-live="polite"></p>
+    <ul id="results" class="results"></ul>
+
+    <section id="welcome" class="welcome" hidden>
+      <h2>Start with one room</h2>
+      <p>Add a place, such as <em>Bedroom</em>, then add the things you keep there.</p>
+      <p>A labelled box counts too. Describe what is inside it; there is no need to list everything.</p>
+      <button type="button" class="button primary" data-action="new-place">Add a place</button>
+    </section>
+  </main>
+
+  <button id="add-button" type="button" class="fab"><span aria-hidden="true">+</span> Add</button>
+
+  <!-- Add a thing, box or place -->
+  <dialog id="add-dialog" class="sheet" aria-labelledby="add-title">
+    <form id="add-form" class="sheet-body">
+      <div class="sheet-head">
+        <h2 id="add-title">Add a thing</h2>
+        <button type="button" class="icon-button" data-close aria-label="Close">✕</button>
+      </div>
+
+      <fieldset class="choice">
+        <legend>This is</legend>
+        <label><input type="radio" name="kind" value="item" checked> <span>A thing</span></label>
+        <label><input type="radio" name="kind" value="container"> <span>A box or bag</span></label>
+        <label><input type="radio" name="kind" value="place"> <span>A place</span></label>
+      </fieldset>
+
+      <label class="photo-picker">
+        <input id="add-photo" name="photo" type="file" accept="image/*" capture="environment" class="visually-hidden">
+        <img id="add-preview" alt="Chosen photo" hidden>
+        <span id="add-photo-label" class="photo-label"><span aria-hidden="true">📷</span> Take a photo</span>
+      </label>
+
+      <label class="field">
+        <span>Name</span>
+        <input name="name" required maxlength="200" autocomplete="off" placeholder="Blue winter jacket">
+      </label>
+
+      <div class="field">
+        <label for="add-parent">Where is it kept?</label>
+        <div class="inline">
+          <select id="add-parent" name="parent_id"></select>
+          <button type="button" class="button" data-action="new-place">New place</button>
+        </div>
+      </div>
+
+      <label class="field">
+        <span>Notes</span>
+        <textarea name="notes" rows="2" maxlength="2000"></textarea>
+      </label>
+
+      <details class="more">
+        <summary>More details</summary>
+        <label class="field">
+          <span>Category</span>
+          <input name="category" list="categories" maxlength="50" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Tags, separated by commas</span>
+          <input name="tags" placeholder="blue, winter" autocomplete="off">
+        </label>
+        <div class="pair">
+          <label class="field">
+            <span>Quantity</span>
+            <input name="qty" type="number" min="0" step="1" value="1" inputmode="numeric">
+          </label>
+          <label class="field">
+            <span>Expires</span>
+            <input name="expiry" type="date">
+          </label>
+        </div>
+      </details>
+
+      <div class="actions">
+        <button type="button" class="button" data-close>Cancel</button>
+        <button type="submit" class="button primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <datalist id="categories">
+    <option value="Clothes"></option>
+    <option value="Groceries"></option>
+    <option value="Electronics"></option>
+    <option value="Documents"></option>
+    <option value="Accessories"></option>
+    <option value="Medicines"></option>
+    <option value="Other"></option>
+  </datalist>
+
+  <!-- New place, opened from the add form or the welcome screen -->
+  <dialog id="place-dialog" class="sheet" aria-labelledby="place-title">
+    <form id="place-form" class="sheet-body">
+      <div class="sheet-head">
+        <h2 id="place-title">New place</h2>
+        <button type="button" class="icon-button" data-close aria-label="Close">✕</button>
+      </div>
+      <label class="field">
+        <span>Name</span>
+        <input name="name" required maxlength="200" autocomplete="off" placeholder="Bedroom, top shelf, blue trunk">
+      </label>
+      <fieldset class="choice">
+        <legend>It is</legend>
+        <label><input type="radio" name="kind" value="place" checked> <span>A fixed place</span></label>
+        <label><input type="radio" name="kind" value="container"> <span>A box or bag</span></label>
+      </fieldset>
+      <div class="field">
+        <label for="place-parent">Inside</label>
+        <select id="place-parent" name="parent_id"></select>
+      </div>
+      <div class="actions">
+        <button type="button" class="button" data-close>Cancel</button>
+        <button type="submit" class="button primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- One thing, box or place -->
+  <dialog id="detail-dialog" class="sheet" aria-labelledby="detail-title">
+    <div class="sheet-body">
+      <div class="sheet-head">
+        <h2 id="detail-title"></h2>
+        <button type="button" class="icon-button" data-close aria-label="Close">✕</button>
+      </div>
+      <div id="detail-body"></div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

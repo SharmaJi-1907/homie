@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_put_away_button">Put away</string>
+    <string name="home_ask_button">Where is it?</string>
+    <string name="home_skeleton_note">This is a test build.</string>
+</resources>

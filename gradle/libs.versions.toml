@@ -1,0 +1,54 @@
+# Every library and plugin version, pinned. No dynamic versions.
+# Checked against primary sources on 2026-12-02. Licences are in docs/TECH_STACK.md.
+
+[versions]
+agp = "9.5.3"
+# Kotlin 2.5.0 is out (2026-12-02) but KSP 2.3.14 does not yet list support for it.
+kotlin = "2.4.21"
+ksp = "2.3.14"
+coroutines = "1.11.0"
+compose-bom = "2026.11.01"
+activity-compose = "1.13.0"
+core-ktx = "1.19.1"
+lifecycle = "2.11.1"
+work = "2.12.0"
+palette = "1.1.0"
+room3 = "3.0.3"
+sqlite = "2.7.1"
+junit = "4.13.2"
+spotless = "8.12.0"
+ktlint = "1.8.0"
+
+# Android SDK levels, read by the module build files.
+compile-sdk-major = "37"
+# Compose 1.13 needs compileSdk 37.1.
+compile-sdk-minor = "1"
+target-sdk = "36"
+min-sdk = "31"
+
+[libraries]
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "core-ktx" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity-compose" }
+androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+androidx-work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
+androidx-palette = { module = "androidx.palette:palette", version.ref = "palette" }
+compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose-bom" }
+compose-ui = { module = "androidx.compose.ui:ui" }
+compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
+compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
+compose-material3 = { module = "androidx.compose.material3:material3" }
+room3-runtime = { module = "androidx.room3:room3-runtime", version.ref = "room3" }
+room3-compiler = { module = "androidx.room3:room3-compiler", version.ref = "room3" }
+sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqlite" }
+junit = { module = "junit:junit", version.ref = "junit" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+room3 = { id = "androidx.room3", version.ref = "room3" }
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }

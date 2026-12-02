@@ -35,3 +35,6 @@ keystore.properties
 
 # Kotlin compiler state
 .kotlin/
+
+# Week-0 test reports pulled from phones
+/spike-results/

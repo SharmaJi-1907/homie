@@ -177,7 +177,7 @@ Every choice marked Candidate, and every estimate above, is provisional until me
 
 | What | Setup | Phone | Result | Date |
 |---|---|---|---|---|
-| Phone facts: Android and patch level, chip, `MemTotal`, page size, Play services present | `getprop`, `getconf PAGE_SIZE`, `/proc/meminfo` | Both | Not measured yet | |
+| Phone facts: Android and patch level, chip, `MemTotal`, page size, Play services present | Spike "Quick tests" button, or `getprop`, `getconf PAGE_SIZE`, `/proc/meminfo` | Both | Not measured yet | |
 | Memory limiter tier | `am memory-limiter status` | Both | Not measured yet | |
 | Engine A available for hi-IN and en-IN; pack size; airplane-mode run with zero network traffic from Homie | `isOnDeviceRecognitionAvailable`, `checkRecognitionSupport`, per-app network stats | Both | Not measured yet | |
 | Engine A output script, and effect of language switching and biasing strings | 60 sentences per speaker | Mother's | Not measured yet | |
@@ -185,10 +185,10 @@ Every choice marked Candidate, and every estimate above, is provisional until me
 | Swift, Collabora plus transliteration, and the private-only model on identical recordings | Score "item and place found" | Both | Not measured yet | |
 | Right item and place on the first card, and right item in the top three | Family's own 120 recorded sentences: 60 per speaker, two speakers, each set about 15 English, 15 Hindi, 30 mixed | Mother's | Not measured yet | |
 | Scan of 3,000 synthetic rows with the phonetic key | Timer in the spike | Both | Not measured yet | |
-| Platform SQLite accepts `fts5`; `VACUUM INTO` works | Small SQL script | Both | Not measured yet | |
+| Platform SQLite accepts `fts5`; `VACUUM INTO` works (and the same on the bundled driver) | Spike "Quick tests" button | Both | Not measured yet | |
 | Local Hindi TTS voice present; clear to her (three-point scale) | `getVoices`, `isNetworkConnectionRequired` | Mother's | Not measured yet | |
 | Silent self-update skips the prompt | Spike app updates from a GitHub release | Both | Not measured yet | |
-| Real APK size; no 16 KB warning | `apkanalyzer`, `zipalign -c -P 16` | Not applicable | Not measured yet | |
+| Real APK size; no 16 KB warning | `apkanalyzer`, `zipalign -c -P 16`, `readelf -lW` | Laptop build | Skeleton release APK (arm64, minified, unsigned) 1.34 MB. `libsqliteJni.so` (1,281,456 bytes) and the Compose `libandroidx.graphics.path.so`: zip-aligned and ELF LOAD alignment 0x4000 (16 KB) | 2026-12-02. Still to do on a phone: no 16 KB warning at install; size again once Room and voice arrive |
 | SigLIP 2 on 50 real photos against plain Palette | In-house photo set | Both | Not measured yet | |
 | Qwen3.5-0.8B seconds per photo, peak memory, heat | Benchmark screen, then a real build | Both | Not measured yet | |
 | NSD discovery on the home router | Two-phone spike | Both | Not measured yet | |

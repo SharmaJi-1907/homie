@@ -17,3 +17,6 @@ dependencyResolutionManagement {
 rootProject.name = "homie"
 
 include(":app", ":core", ":data", ":voice", ":ai")
+
+// Week-0 test app. Throw-away; deleted after week 0.
+include(":spike")

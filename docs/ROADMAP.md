@@ -41,6 +41,8 @@ Not a release. A throw-away app and a set of tests that decide what v1.0 is buil
 - The tests in report section 13: phone facts, memory limiter, platform SQLite and `VACUUM INTO`, scan speed with the phonetic key, engine A availability and an airplane-mode run, engine A output script, engine B latency and heat, the three Hinglish models on identical recordings, local Hindi voice, silent self-update, 16 KB alignment, largest font
 - One session with the mother (30 to 60 minutes): her language and script, her words for places (almirah, patti, khana, dabba, peti, tijori, pooja ghar), 60 short recorded sentences (20 "where did you put it", 20 "where is it", 20 read from cards; 40 in a quiet room, 20 in the kitchen; about 15 English, 15 Hindi, 30 mixed). The recordings stay on the laptop in `recordings/` (git-ignored) and are deleted after v1.0 is measured. Also: Yes and No buttons at 56, 72 and 96 dp, whether she likes read-aloud, photo first or voice first (D10)
 
+Owner steps, in order: [WEEK0_OWNER_GUIDE.md](WEEK0_OWNER_GUIDE.md). The test app is the `:spike` module.
+
 **Before starting**
 
 - Read the current release notes for AGP, Compose, Room 3 and androidx.sqlite. These versions are newer than most training data

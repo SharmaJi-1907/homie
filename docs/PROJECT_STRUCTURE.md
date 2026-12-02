@@ -2,7 +2,7 @@
 
 Where everything lives, and where new code goes. Homie is a native Android app (Kotlin, Jetpack Compose) that runs entirely on the phone. Anything marked *planned* does not exist yet; the version beside it says when it arrives (see [ROADMAP.md](ROADMAP.md)).
 
-> The Gradle skeleton was created in week 0 (2026-12-02). `:sync` and `.github/workflows/` do not exist yet. The package is `io.github.sharmaji1907.homie`, from the GitHub name SharmaJi-1907 (lower case, hyphen dropped).
+> The Gradle skeleton was created in week 0 (2026-12-02). `:sync` does not exist yet. `.github/workflows/ci.yml` builds and checks every push. The package is `io.github.sharmaji1907.homie`, from the GitHub name SharmaJi-1907 (lower case, hyphen dropped).
 
 ## Layout
 
@@ -34,6 +34,7 @@ Homie/
 ├── ai/                        :ai  Optional tiers: Tagger interface, Palette, SigLIP 2, Qwen
 │   └── src/{main,test}/       Model download manager. Fakes for tests. Native code sits here
 ├── sync/                      :sync  Pairing and sync (planned, v1.2)
+├── spike/                     :spike  Week-0 test app, own application id. Throw-away: deleted after week 0
 ├── .github/
 │   └── workflows/             CI: build and test on every push; signed release on a v* tag
 ├── .claude/
@@ -138,6 +139,7 @@ Consequences worth knowing:
 | [ROADMAP.md](ROADMAP.md) | What ships when? |
 | [DEVELOPMENT.md](DEVELOPMENT.md) | How do I build, test, sign and release it? |
 | [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) | Where does a file go? (this page) |
+| [WEEK0_OWNER_GUIDE.md](WEEK0_OWNER_GUIDE.md) | What does the owner do in week 0, step by step? |
 | [CLAUDE_CODE_SETUP.md](CLAUDE_CODE_SETUP.md) | Which Claude Code plugins and settings help on this project? |
 | [decisions/](decisions/) | Why did we choose this over that? |
 | [../reports/Homie phone-only.md](../reports/Homie%20phone-only.md) | The evidence behind the phone-only design |
